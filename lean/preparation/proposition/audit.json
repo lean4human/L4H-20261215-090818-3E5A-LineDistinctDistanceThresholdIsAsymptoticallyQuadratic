@@ -1,0 +1,61 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "单点集没有异点对，二点集恰有一个距离。两种情形均满足距离全异。",
+      "clause": "distinct-distances",
+      "conclusion": "无序异点对共有 n 选 2 个。有限像与定义域等势恰好等价于距离映射单射。",
+      "definitions": "实数上的 dist 是绝对差，交换端点给出同一个值。",
+      "dependencies": "只需实线距离的对称性及有限映射在等势时单射的事实。",
+      "hypotheses": "A 是有限实数点集，因此距离像有限且每个被计数的距离为正。",
+      "nonvacuity": "以 0、1、2 为例，三个无序点对产生两个距离值，基数等式会排除该集合。",
+      "quantifiers": "距离值存在两个都属于 A 且彼此不同的见证点。",
+      "scope_and_credit": "对应 Erdős 第 104 页的点对距离条件。实线上取正差也给出现代 Sidon 条件。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "若 S 比 m 大，可先取一个 m 元子集，再在其中使用相同的强制性质。",
+      "clause": "forcing-property",
+      "conclusion": "要求 A.card = n，并要求全部无序异点对的距离不同。",
+      "definitions": "Finset 表示无重复的有限实数集，card 记录集合的精确基数。",
+      "dependencies": "点集量词依赖有限子集的正常基数关系，距离条件依赖前条的有限像计数。",
+      "hypotheses": "S.card = m 启动全称条件。A ⊆ S 将每个见证限制在给定点集内。",
+      "nonvacuity": "每个有限 m 都有 m 元实数集，例如用连续整数构成测试该全称条件的点集。",
+      "quantifiers": "对每个恰有 m 个点的 S 都须找到 A，见证 A 可以随 S 变化。",
+      "scope_and_credit": "对应第 104 页“any set”及“contains a subset”，实数的类型固定了欧氏直线。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "单点和两点的阈值分别为一和二。零点处 f 的值可任意选择。",
+      "clause": "least-threshold",
+      "conclusion": "IsLeast 给出成员资格与对每个同类候选的下界，从而锁定唯一最小阈值。",
+      "definitions": "thresholds n 包含所有满足 n≤m 和强制性质的自然数 m。",
+      "dependencies": "自然数上的良序给出最小值。Komlós、Sulyok、Szemerédi 的数量级结果足以给出可用阈值。",
+      "hypotheses": "输入 n 至少为一。m 小于 n 时，实际存在的 m 元点集无法包含 n 元子集。",
+      "nonvacuity": "已知保证的 Sidon 子集大小随宿主点数无界，故每个正 n 的候选阈值集非空。",
+      "quantifiers": "存在单个自然数值函数 f，并对每个正自然数 n 要求其值满足 IsLeast。",
+      "scope_and_credit": "直接落实第 104 页由 Erdős 给出的 smallest integer，适用于固定维数一。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "自然数零点的单个取值不会改变 atTop 极限，因所有充分大的 n 都为正。",
+      "clause": "quadratic-leading-constant",
+      "conclusion": "相对误差趋零恰好等价于 f₁(n) 除以 n² 的极限等于一。",
+      "definitions": "分子与分母均转入实数，幂为二，趋向的实数常数为一。",
+      "dependencies": "只用自然数 atTop 滤子、实数极限和最小阈值的唯一性。逆向对应现代 E530 时需阈值单调性。",
+      "hypotheses": "当 n≥1 时 n² 为正，因此可用除法在原渐近式与归一化极限之间互换。",
+      "nonvacuity": "已知上下界允许一段常数范围，不能强迫此极限等于一，冻结命题保留了待解要求。",
+      "quantifiers": "同一个由正整数处最小性锁定的 f 用于自然数 n 的最终极限。",
+      "scope_and_credit": "对应 Erdős 1975 年原刊的一维陈列公式。Riddell 的基本 Sidon 子集问题有独立的早期归属。",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "6b3e6c5b612738996f1cff905a30cdad780e13d20ce92812cf7ec2ede16ea479",
+  "repository": "lean4human/L4H-20261215-090818-3E5A-LineDistinctDistanceThresholdIsAsymptoticallyQuadratic",
+  "reviewer_operation": "site-review-D0LeetAV3H6_KC9di_H4DxkOZbNYgDI203LHlRjzGVo",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "第 104 页阈值定义和紧随“I conjectured”的公式共同给出一维命题。四条对应关系覆盖距离的对象、任意有限实数集中的存在量词、强制数的最小性和首项常数。维数固定为一，变化参数为子集点数。第 104 页下文给出的上下界只确立数量级，保留了冻结稿所问的极限。",
+  "source_digest": "dc59a22d209ea4a003a89846f1c7324320650e2fac10ad7298567c43a377d39c",
+  "target_id": "proposition"
+}
