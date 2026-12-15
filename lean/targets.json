@@ -12,18 +12,6 @@
   "targets": {
     "proposition": {
       "kind": "open-question",
-      "state": "preparing",
-      "target_digest": "d441412977c86558be318ff248c66cfc6914231d1274c351eccd14ed7a5b9153",
-      "source": {
-        "revision": "9c3b710237fc3cef9941b6ba44f55b54cac05033",
-        "path": "README.md",
-        "sha256": "dc59a22d209ea4a003a89846f1c7324320650e2fac10ad7298567c43a377d39c",
-        "authors": [
-          "Paul Erdős"
-        ],
-        "locator": "Section 3, printed page 104, the displayed one-dimensional conjecture immediately after “I conjectured”.",
-        "prior_credit": "Erdős and Turán obtained the lower estimate described by Erdős. Komlós, Sulyok and Szemerédi proved an upper bound of quadratic order. Bailleul and Riblet improved the known lower bound for the equivalent Sidon subset size. Riddell is credited with the related original uniform Sidon subset problem."
-      },
       "reading": {
         "en": {
           "statement": "Is $f_1(n)=(1+o(1))n^2$ as $n\\to\\infty$? Equivalently, does $f_1(n)/n^2$ tend to $1$?",
@@ -35,7 +23,43 @@
           "title": "埃尔德什关于实数距离全异子集的二次渐近猜想",
           "value": "这一定维命题要求确定保证出现 Sidon 子集所需点数的首项常数。"
         }
-      }
+      },
+      "review": {
+        "boundary_cases": "n=1、2 时全异条件自动成立且阈值分别为 1、2。n=0 不受最小性条件约束，因 atTop 只看尾部。",
+        "correspondence": {
+          "conclusion": "最小强制阈值除以 n² 在 n 趋于无穷时趋于一。",
+          "correspondence": "有限像基数表达距离单射，IsLeast 保证可行且最小，Tendsto 表达原刊的归一化极限。",
+          "definitions": "把每个异点无序对送到欧氏距离，以距离像的基数等于无序对总数表示两两互异。",
+          "hypotheses": "维数为一。每个正整数 n 都取有限实数集中强制出现 n 点距离全异子集的阈值。",
+          "reviewer": "site-review-D0LeetAV3H6_KC9di_H4DxkOZbNYgDI203LHlRjzGVo",
+          "scope": "一维首项与 E530 的 Sidon 子集首项互为反演。同页维数渐近和 E530 的 Sidon 集覆盖另有各自的量词。",
+          "source_statement": "Erdős 1975 年刊本第 3 节第 104 页，阈值定义及“I conjectured”后的陈列公式。"
+        },
+        "dependencies": "Lean 目标导入 Mathlib。语义核读使用有限点对计数、自然数良序和实数极限。书面状态查核依赖所列原刊、索引和研究文献。",
+        "domains": "宿主和见证分别为有限实数点集，基数及阈值为自然数，归一化比值及极限在实数中。",
+        "evidence": {
+          "audit_sha256": "f5428877cd7326d269a40ecba2e99b1f8924ef4a5c6e69ea3b1a3bdcc69bafd0",
+          "owner_pull_request": 1,
+          "proposal_sha256": "6b3e6c5b612738996f1cff905a30cdad780e13d20ce92812cf7ec2ede16ea479"
+        },
+        "nonvacuity": "已知的平方根规模 Sidon 子集保证使每个正 n 的阈值存在。每个候选 m 都有实际的实数宿主点集可检验。",
+        "preparer": "site-publication-9c3b710237fc3cef9941b6ba44f55b54cac05033",
+        "reviewer": "site-review-D0LeetAV3H6_KC9di_H4DxkOZbNYgDI203LHlRjzGVo",
+        "source_sha256": "dc59a22d209ea4a003a89846f1c7324320650e2fac10ad7298567c43a377d39c",
+        "target_digest": "d441412977c86558be318ff248c66cfc6914231d1274c351eccd14ed7a5b9153"
+      },
+      "source": {
+        "authors": [
+          "Paul Erdős"
+        ],
+        "locator": "Section 3, printed page 104, the displayed one-dimensional conjecture immediately after “I conjectured”.",
+        "path": "README.md",
+        "prior_credit": "Erdős and Turán obtained the lower estimate described by Erdős. Komlós, Sulyok and Szemerédi proved an upper bound of quadratic order. Bailleul and Riblet improved the known lower bound for the equivalent Sidon subset size. Riddell is credited with the related original uniform Sidon subset problem.",
+        "revision": "9c3b710237fc3cef9941b6ba44f55b54cac05033",
+        "sha256": "dc59a22d209ea4a003a89846f1c7324320650e2fac10ad7298567c43a377d39c"
+      },
+      "state": "ready",
+      "target_digest": "d441412977c86558be318ff248c66cfc6914231d1274c351eccd14ed7a5b9153"
     }
   }
 }
